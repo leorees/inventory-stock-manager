@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory Stock Manager</title>
+<style>
+body{font-family:Arial;background:#ecfdf5;padding:25px}
+main{max-width:650px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#047857;color:white;border:0;cursor:pointer}
+li{padding:13px;background:#d1fae5;margin:9px 0;border-radius:6px}
+.low{color:#b91c1c;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>Inventory Stock Manager</h1>
+<input id="name" placeholder="Product name">
+<input id="quantity" type="number" min="0" step="1" placeholder="Stock quantity">
+<input id="minimum" type="number" min="0" step="1" placeholder="Minimum stock level">
+<button id="add">Add Product</button>
+<h3 id="summary">Total Products: 0</h3>
+<h3>Inventory List</h3>
+<ul id="list"></ul>
+</main>
+<script>
+const nameInput=document.getElementById("name");
+const quantity=document.getElementById("quantity");
+const minimum=document.getElementById("minimum");
+const list=document.getElementById("list");
+const summary=document.getElementById("summary");
+
+let products=JSON.parse(localStorage.getItem("inventoryProducts")||"[]");
+
+function save(){
+localStorage.setItem("inventoryProducts",JSON.stringify(products));
+render();
+}
+function render(){
+list.innerHTML="";
+let lowStock=0;
+let totalStock=0;
+
+products.forEach((product,index)=>{
+totalStock+=product.quantity;
+if(product.quantity<=product.minimum)lowStock++;
+
+const li=document.createElement("li");
+const title=document.createElement("strong");
+title.textContent=product.name;
+
+const detail=document.createElement("p");
+detail.textContent=
+"Available: "+product.quantity+
+" | Minimum Level: "+product.minimum;
+
+if(product.quantity<=product.minimum){
+detail.className="low";
+detail.textContent+=" — Low Stock";
+}
+
+const add=document.createElement("button");
+add.textContent="+ Add Stock";
+add.onclick=()=>{
+products[index].quantity++;
+save();
+};
+
+const remove=document.createElement("button");
+remove.textContent="- Remove Stock";
+remove.onclick=()=>{
+if(products[index].quantity>0){
+products[index].quantity--;
+save();
+}
+};
+
+const del=document.createElement("button");
+del.textContent="Delete Product";
+del.onclick=()=>{
+products.splice(index,1);
+save();
+};
+
+li.append(title,detail,add,remove,del);
+list.append(li);
+});
+
+summary.textContent=
+"Products: "+products.length+
+" | Total Stock: "+totalStock+
+" | Low Stock Items: "+lowStock;
+}
+
+document.getElementById("add").onclick=()=>{
+const name=nameInput.value.trim();
+const q=Number(quantity.value);
+const m=Number(minimum.value);
+
+if(!name||quantity.value===""||minimum.value===""||
+!Number.isInteger(q)||!Number.isInteger(m)||q<0||m<0){
+alert("Enter valid product and stock details.");
+return;
+}
+
+products.push({
+name:name,
+quantity:q,
+minimum:m
+});
+
+nameInput.value="";
+quantity.value="";
+minimum.value="";
+save();
+};
+
+render();
+</script>
+</main>
+</body>
+</html>
