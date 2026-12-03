@@ -10,3 +10,5 @@ A simple application for managing inventory.
 
 ## Purpose
 To help users organize product inventory.
+## Usage
+Add product information and update stock quantities to maintain inventory records.
