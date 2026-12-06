@@ -14,3 +14,6 @@ To help users organize product inventory.
 Add product information and update stock quantities to maintain inventory records.
 ## Project Goals
 Support organized and efficient inventory management.
+## Key Benefits
+- Organized stock records
+- Better inventory visibility
