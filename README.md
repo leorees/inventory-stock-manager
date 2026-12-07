@@ -17,3 +17,5 @@ Support organized and efficient inventory management.
 ## Key Benefits
 - Organized stock records
 - Better inventory visibility
+## Future Improvements
+- Add low-stock notifications.
