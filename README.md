@@ -19,3 +19,5 @@ Support organized and efficient inventory management.
 - Better inventory visibility
 ## Future Improvements
 - Add low-stock notifications.
+## Usage Tips
+Update stock quantities after inventory changes.
