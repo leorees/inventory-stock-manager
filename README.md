@@ -21,3 +21,5 @@ Support organized and efficient inventory management.
 - Add low-stock notifications.
 ## Usage Tips
 Update stock quantities after inventory changes.
+## Maintenance Notes
+Review stock quantity validation rules.
